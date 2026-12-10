@@ -75,25 +75,43 @@
     .start-button svg { width: 14px; height: 14px; fill: #f6b8c9; }
     .intro-small { margin: 16px 0 0; color: #716a7a; font-size: 10px; }
     @media (max-width: 620px) {
-      body { padding: 0; }
-      .scene { width: 100vw; height: 100svh; aspect-ratio: auto; border: 0; border-radius: 0; }
-      .caption {
-        min-height: 0; display: grid; justify-items: center; gap: 16px;
-        padding: 38px 20px max(24px,env(safe-area-inset-bottom));
-        background: linear-gradient(transparent,rgba(6,7,14,.78) 7%,rgba(6,7,14,.97) 38%); text-align: center;
+      body { display: block; min-height: 100vh; min-height: 100dvh; padding: 0; }
+      .scene {
+        position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+        aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none;
       }
-      .message { max-width: 36rem; }
-      .eyebrow { margin-bottom: 8px; font-size: 10px; }
-      h1 { font-size: clamp(17px,5vw,24px); }
-      .subtitle { margin-top: 8px; font-size: 11px; }
+      /* Keep the original 2:1 artwork ratio and crop the sides to fill a portrait screen. */
+      ascii-art {
+        inset: auto; top: 0; left: 50%; width: 200vh; height: 100vh;
+        width: 200dvh; height: 100dvh; transform: translateX(-50%);
+      }
+      .caption {
+        min-height: 0; display: grid; justify-items: center; gap: 0;
+        padding: 0 22px max(32px,env(safe-area-inset-bottom));
+        background: linear-gradient(0deg,rgba(5,5,10,.94) 0%,rgba(5,5,10,.72) 48%,rgba(5,5,10,0) 100%);
+        text-align: center;
+      }
+      .message { width: 100%; max-width: 36rem; }
+      .eyebrow { margin-bottom: 9px; font-size: 10px; }
+      h1 { font-size: clamp(18px,5.4vw,25px); line-height: 1.34; }
+      .subtitle { max-width: 32rem; margin: 9px auto 0; font-size: 12px; line-height: 1.55; }
       .player { display: none; width: min(100%,330px); min-width: 0; text-align: left; }
       .track-name { font-size: 11px; }
       .hint { font-size: 9px; }
     }
     @media (max-width: 360px) {
-      .caption { gap: 12px; padding-inline: 14px; }
-      .player { display: none; padding: 10px 11px; }
+      .caption { padding-inline: 16px; }
       .intro-note { font-size: 12px; }
+    }
+    /* A short viewport usually means a phone held sideways: use the whole screen too. */
+    @media (max-height: 500px) and (pointer: coarse) {
+      body { display: block; min-height: 100vh; min-height: 100dvh; padding: 0; }
+      .scene { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
+      ascii-art { inset: 0; width: 100%; height: 100%; transform: none; }
+      .caption { min-height: 0; padding: 0 6vw max(16px,env(safe-area-inset-bottom)); background: linear-gradient(0deg,rgba(5,5,10,.92),rgba(5,5,10,.6) 58%,transparent); }
+      .message { max-width: 72%; }
+      h1 { font-size: clamp(16px,3.4vw,24px); }
+      .subtitle { font-size: 11px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -221,5 +239,6 @@
   </script>
 </body>
 </html>
+
 
 
